@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.png">
+<title>MindfulInDesign — Instructional Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cloud:#FFFFFD; --skytint:#E0EDF2; --minttint:#E6FBEE; --lilactint:#FCF7FF; --sand:#EEE9D6;
+    --midnight:#160A37; --slate:#556881;
+    --sky:#A7DAEE; --periwinkle:#9EC5F6; --mint:#66E89D;
+    --teal:#035469; --indigo:#3A55A0; --line:#D7E4EA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--midnight);background:var(--cloud);line-height:1.65;font-size:16px;font-weight:300;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  a{color:var(--teal);font-weight:500;}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;}
+  strong{font-weight:600;}
+
+  header{background:linear-gradient(120deg,var(--minttint),var(--sky) 55%,var(--periwinkle));padding:64px 0 72px;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:20px;letter-spacing:.02em;margin-bottom:36px;}
+  .face{width:40px;height:40px;border-radius:50%;background:var(--sky);border:2px solid var(--midnight);position:relative;flex:none;}
+  .face::before,.face::after{content:"";position:absolute;top:15px;width:9px;height:5px;border-bottom:2px solid #403B35;border-radius:0 0 9px 9px;}
+  .face::before{left:8px;} .face::after{right:8px;}
+  h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;font-weight:600;letter-spacing:-.01em;max-width:17ch;}
+  .tagline{margin-top:20px;font-size:clamp(17px,2.2vw,20px);max-width:54ch;}
+  .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;}
+  .btn.primary{background:var(--teal);color:#fff;}
+  .btn.ghost{background:var(--cloud);color:var(--midnight);}
+
+  section{padding:64px 0;}
+  .kicker{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--teal);margin-bottom:12px;}
+  h2{font-size:clamp(25px,3.6vw,36px);font-weight:600;margin-bottom:16px;}
+  .lead{font-size:17px;max-width:62ch;}
+  .muted{color:var(--slate);}
+
+  .about{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;}
+  .about img{width:240px;height:300px;object-fit:cover;border-radius:24px;border:6px solid var(--skytint);}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .tag{background:var(--skytint);font-size:13px;font-weight:400;padding:5px 13px;border-radius:999px;}
+
+  .tint{background:var(--skytint);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px;}
+  .card{background:var(--cloud);border:1px solid var(--line);border-radius:18px;padding:24px;}
+  .card h3{font-size:18px;font-weight:600;margin-bottom:8px;}
+  .card p{font-size:15px;}
+
+  .work-item{border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:20px;background:var(--cloud);}
+  .work-item h3{font-size:20px;font-weight:600;}
+  .role{color:var(--teal);font-weight:500;font-size:14px;margin:4px 0 12px;}
+  .work-item p{font-size:15px;}
+  .work-item .links{margin-top:14px;font-size:15px;}
+  .work-item .links a{margin-right:18px;}
+  .work-item .tag{background:var(--minttint);}
+  .cover{display:block;width:100%;max-width:560px;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);margin:0 0 16px;}
+  .featured{padding:32px;}
+  .cs{display:grid;grid-template-columns:150px 1fr;gap:10px 20px;margin-top:14px;font-size:15px;}
+  .cs dt{font-weight:600;color:var(--teal);}
+  .cs dd{margin:0;}
+  .note{font-size:13px;color:var(--slate);margin-top:8px;}
+  .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px;}
+  .mini{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--cloud);font-size:14.5px;}
+  .mini img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:10px;border:1px solid var(--line);}
+  .mini h4{font-size:16px;font-weight:600;margin-bottom:6px;}
+  .mini p{margin-bottom:8px;}
+  @media (max-width:640px){.cs{grid-template-columns:1fr;gap:2px;}.cs dd{margin-bottom:10px;}}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,253,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;}
+  .navname{font-weight:600;color:var(--midnight);text-decoration:none;font-size:16px;}
+  .navname span{font-weight:400;color:var(--slate);}
+  .navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px;}
+  .navlinks a{text-decoration:none;}
+  .navbtn{background:var(--teal);color:#fff !important;padding:8px 16px;border-radius:999px;}
+  .contactgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;}
+  .contactcard{background:var(--cloud);color:var(--midnight);border-radius:20px;padding:26px;}
+  .contactcard h3{font-size:20px;font-weight:600;margin-bottom:12px;}
+  .cc-role{color:var(--slate);margin-bottom:14px;}
+  .contactcard ul{list-style:none;}
+  .contactcard li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px;flex-wrap:wrap;}
+  .contactcard li:last-child{border-bottom:none;}
+  .contactcard li span{width:78px;flex:none;color:var(--slate);font-size:13px;padding-top:2px;}
+  .contact .cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .contact .btn{margin-top:0;}
+  .ghostlight{background:transparent !important;color:#fff !important;border:1px solid rgba(255,255,255,.6);}
+  @media (max-width:760px){.contactgrid{grid-template-columns:1fr;}.navname span{display:none;}}
+  .logo{width:44px;height:44px;display:block;}
+  .niche{margin-top:18px;font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--teal);max-width:54ch;}
+  .thumbs{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;}
+  .thumbs figure{width:220px;}
+  .thumbs img{width:220px;height:280px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);display:block;}
+  .thumbs figcaption{font-size:13px;color:var(--slate);margin-top:6px;}
+
+  .samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px;}
+  .samples ul{list-style:none;}
+  .samples li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .samples li:last-child{border-bottom:none;}
+  .samples small{display:block;color:var(--slate);font-size:13px;}
+
+  .contact{background:var(--teal);color:#fff;}
+  .contact .kicker{color:var(--sky);}
+  .contact p{max-width:52ch;}
+  .contact .btn{margin-top:24px;background:var(--cloud);color:var(--midnight);}
+  footer{background:var(--midnight);color:#cfd8e6;padding:24px 0;font-size:13px;}
+
+  @media (max-width:720px){
+    .about{grid-template-columns:1fr;}
+    .about img{width:180px;height:225px;}
+    section{padding:48px 0;}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="wrap navin">
+    <a class="navname" href="#top">Michelle Swerin<span>, MA LPCC, ADHD-CCSP, Certified Instructional Designer</span></a>
+    <div class="navlinks"><a href="#work">Work</a><a href="#about">About</a><a href="Michelle-Swerin-Resume.pdf">Resume</a><a href="#contact">Contact</a><a class="navbtn" href="https://mindfulin.com/organizations#opportunity-brief">Share a project brief</a></div>
+  </div>
+</nav>
+<header id="top">
+  <div class="wrap">
+    <div class="brand"><img class="logo" src="logo-face.png" alt="mindful:in calm-face logo">mindful:in design</div>
+    <h1>Instructional design that is curated, functional, and affirming.</h1>
+    <p class="niche">Instructional design for healthcare, behavioral health, and neuro-inclusive learning.</p>
+    <p class="tagline">Complex learning needs, turned into clear, human-centered experiences people can actually use and feel good about.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap about">
+    <img src="michelle.jpg" alt="Headshot of Michelle Swerin smiling, wearing glasses and a patterned headband">
+    <div>
+      <div class="kicker">About</div>
+      <h2>Michelle Swerin, MA LPCC, ADHD-CCSP, Certified Instructional Designer</h2>
+      <p class="lead">Certified Instructional Designer and licensed clinician with 15+ years in behavioral health. Michelle builds training, facilitator materials, guided practices and learning products with accessibility and neurodivergent learners in mind from the start. Based in the Twin Cities, Minnesota.</p>
+      <div class="tags">
+        <span class="tag">Certified Instructional Designer</span><span class="tag">LPCC</span><span class="tag">ADHD-CCSP</span><span class="tag">Autism-CCSP</span><span class="tag">Community Health Worker</span><span class="tag">Meditation teacher</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="tint">
+  <div class="wrap">
+    <div class="kicker">Experience</div>
+    <h2>Where Michelle has designed learning</h2>
+    <div class="tags" style="margin-top:4px;gap:10px;">
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Community partners</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Conferences</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">EAP</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Clinics</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Schools</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Startups</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Employee wellness</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">University of Minnesota</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Udemy</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Aura</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Insight Timer</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Retreats</span>
+      <span class="tag" style="background:var(--cloud);font-size:15px;padding:8px 16px;">Girl Scouts (trainer &amp; leader)</span>
+    </div>
+    <h3 style="font-size:18px;font-weight:600;margin-top:34px;">Roles</h3>
+    <div class="grid" style="margin-top:14px;">
+      <div class="card"><h3>Mindful Innovations, LLC</h3><p class="muted">Founder &amp; Clinical Consultant · 2021–present</p><p>Psychoeducation, skills materials, visual resources, assessments and guides for neuro-inclusive settings.</p></div>
+      <div class="card"><h3>Cigna</h3><p class="muted">Clinical Case Manager &amp; Behavioral Health Specialist · 2016–2020</p><p>Facilitated CLIMB, a multidisciplinary group combining behavioral and physical health.</p></div>
+      <div class="card"><h3>HealthEast (now M Health Fairview)</h3><p class="muted">Population Health Program Developer · 2013–2016</p><p>Built patient-centered behavioral health and wellness programs and resources for primary care.</p></div>
+      <div class="card"><h3>Mercor &amp; Meru Health</h3><p class="muted">AI prompt engineering (2026) · Remote therapist (2020–2021)</p><p>Wrote clear, testable instructions and quality guidelines; gave product teams feedback on a digital care platform.</p></div>
+    </div>
+    <p class="muted" style="margin-top:22px;">Graduate Certificate in Instructional Design, University of Minnesota · M.A., Counseling &amp; Psychotherapy, Adler Graduate School</p>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="kicker">How the work happens</div>
+    <h2>A partner, not just a vendor.</h2>
+    <p class="lead">Every project starts with the learner and the real-world outcome. The design aims for clarity, accessibility, and dignity, so the solution fits your people and your setting.</p>
+    <div class="grid">
+      <div class="card"><h3>Curated</h3><p>Shaped to your audience, goals, and limits. The right method for the job, not template filler.</p></div>
+      <div class="card"><h3>Functional</h3><p>Clear outcomes and deliverables people use on the job: guides, job aids, practice, and plans.</p></div>
+      <div class="card"><h3>Affirming</h3><p>Inclusive by default. Plain language, sensory-aware design, and more than one way to take part.</p></div>
+      <div class="card"><h3>Collaborative</h3><p>Works alongside your team and subject experts from kickoff to launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="kicker">Featured case studies</div>
+    <h2>Three projects, start to finish</h2>
+    <p class="lead muted">Each one shows the problem, the design choices, and what the learner can do afterward.</p>
+
+    <article class="work-item featured">
+      <img class="cover" src="cover-facilitator.jpg" alt="First page of the facilitator guide: When the room gets loud, volunteer onboarding, 8 minutes">
+      <h3>"When the Room Gets Loud" · Facilitator Guide &amp; E-Learning Storyboard</h3>
+      <div class="role">Instructional design, storyboarding &amp; Rise-style prototype · Volunteer onboarding · Work sample</div>
+      <dl class="cs">
+        <dt>The problem</dt><dd>New volunteers freeze or over-help when a participant says the room is too loud. They need one simple move they can use in the moment.</dd>
+        <dt>The approach</dt><dd>The content was cut to one observable behavior: check in quietly, offer two options, let the person choose. Built around it: an 8-minute live activity (set up, model, practice, debrief), a three-step job aid, and a three-screen self-paced practice check with feedback for every answer.</dd>
+        <dt>Design choices</dt><dd>No one has to share personal experience. The storyboard has no timer or autoplay, works by keyboard, and gives text feedback that doesn't rely on color.</dd>
+        <dt>What learners can do</dt><dd>Offer two workable options and leave the choice with the participant, then name where those options are before their next shift.</dd>
+      </dl>
+      <div class="links"><a href="rise-lesson.html">Try the Rise-style lesson</a><a href="Facilitator-Guide-and-Storyboard-Sample.pdf">View the guide &amp; storyboard (PDF)</a></div>
+      <p class="note">The lesson is a Rise 360–style prototype built in HTML from the storyboard: process tabs, a scenario, a knowledge check with feedback for every answer, an accordion job aid, and a completion checklist. It is laid out block by block so it can be rebuilt in Rise as is.</p>
+      <p class="note">The setting is fictional; this was written as a work sample.</p>
+    </article>
+
+    <article class="work-item featured">
+      <img class="cover" src="cover-me-mindset.jpg" alt="ME Mindset for Dancers module showing the four module tabs">
+      <h3>ME Mindset for Dancers · Interactive E-Learning Module</h3>
+      <div class="role">Design &amp; development · Self-paced, about 20 minutes · Performing arts</div>
+      <dl class="cs">
+        <dt>The problem</dt><dd>Competitive dancers are told to "calm down," but no one teaches them how, especially in the minutes before they perform or right after a mistake.</dd>
+        <dt>The approach</dt><dd>Four short modules that follow the competition day: know your nervous system, before you compete, when it goes wrong, after the floor. Each one ends in a doable action, not more reading.</dd>
+        <dt>Design choices</dt><dd>Practice is built in: a paced breathing tool, a check-off routine, and prompts where dancers write their own anchor statement and reset word. It works on a phone backstage.</dd>
+        <dt>What learners can do</dt><dd>Run a 3-second reset mid-routine, follow a pre-competition routine, and debrief strengths first after they come off the floor.</dd>
+      </dl>
+      <div class="links"><a href="me-mindset-dancers.html">Try the module</a></div>
+    </article>
+
+    <article class="work-item featured">
+      <img class="cover" src="cover-reset-kit.jpg" alt="ADHD Tax Reset Kit cover page">
+      <h3>ADHD Tax Reset Kit · Self-Paced Toolkit</h3>
+      <div class="role">Learning product design &amp; writing · Adults with ADHD</div>
+      <dl class="cs">
+        <dt>The problem</dt><dd>Adults behind on bills and forms avoid the pile because looking at it feels like failure. A long guide makes that worse.</dd>
+        <dt>The approach</dt><dd>A short path that starts with doing, not reading: a 10-minute inventory worksheet, a sort-by-real-cost exercise, copy-ready scripts, and a 7-day plan with one small action a day.</dd>
+        <dt>Design choices</dt><dd>Plain, shame-free language, a "do only one thing" option for low-energy days, and a clear note on what the kit is and isn't.</dd>
+        <dt>What learners can do</dt><dd>List what they're avoiding, pick the item with the biggest real cost, and take one contact step that same day.</dd>
+      </dl>
+      <div class="links"><a href="ADHD-Tax-Reset-Kit-excerpt.pdf">View the 4-page excerpt (PDF)</a></div>
+    </article>
+
+    <div class="kicker" style="margin-top:56px;">More work</div>
+    <h2>Range across settings</h2>
+    <div class="more">
+      <div class="mini"><img src="cover-summit.jpg" alt="Title slide: What Is Neurodivergent Affirming Support?"><h4>Autistic Community Summit 2023 session</h4><p>Designed and presented a session with clear objectives, a memorable framework, workplace examples and an action plan.</p><a href="https://www.canva.com/d/ATvpqP0TFxlVqZz">See the slides</a></div>
+      <div class="mini"><h4>Girl Scouts camp staff training</h4><p>Mental, emotional and social health training for staff, an on-the-job resource binder, plus communication, behavior and preparedness policies.</p></div>
+      <div class="mini"><h4>New-hire onboarding plan · clinic</h4><p>Staged onboarding from pre-arrival to 6 months for an assessment team, with tasks, owners and check-ins.</p></div>
+      <div class="mini"><h4>Guided meditation audio lessons</h4><p>Short written and narrated micro-lessons, published on two major apps.</p><a href="https://insighttimer.com/createspacemeditate/guided-meditations/silence-the-inner-critic-with-curiosity">Insight Timer</a> · <a href="https://www.aurahealth.io/track/stress-awareness-shift-breath-meditation-michelle-swerin">Aura</a></div>
+      <div class="mini"><h4>12-week meditation curriculum</h4><p>A sequenced skill-building outline with matching learner visuals.</p><a href="https://www.canva.com/d/Kmq4hfsggkn-F6C">Outline</a> · <a href="https://www.canva.com/d/wPvd6aZnpc-UjVn">Visuals</a></div>
+      <div class="mini"><h4>Plot Your Goal · planning tool</h4><p>An interactive job aid: pick one option per factor, save paths, compare them side by side.</p></div>
+      <div class="mini"><h4>Guided self-assessment tools</h4><p>Plain-language intakes that turn answers about stress and sensory needs into a personal plan.</p></div>
+      <div class="mini"><h4>Assessment summary &amp; plan template</h4><p>Turns findings into prioritized needs and next steps that clients and families can read.</p></div>
+      <div class="mini"><h4>Research-to-practice paper series</h4><p>APA papers on neurodivergence written three ways: research report, options paper, family guide. In progress.</p></div>
+      <div class="mini"><img src="micro-reset-flyer.jpg" alt="Micro Reset Toolkit for ADHD cover"><h4>Learner materials &amp; printables</h4><p>Quick-reference tools such as the Micro Reset Toolkit and a guided daily reflection page.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="more" class="tint">
+  <div class="wrap">
+    <div class="kicker">More samples</div>
+    <h2>Websites, writing, speaking &amp; profiles</h2>
+    <div class="samples">
+      <div class="card"><ul>
+        <li><a href="https://medium.com/@mindfulelements/mindful-empowered-sensory-affirming-mindfulness-5610aa0ba0c7">Sensory-Affirming Mindfulness</a><small>Article · Medium</small></li>
+        <li><a href="https://www.youtube.com/watch?v=XEMJ47QTpNU">Women &amp; ADHD</a><small>Video interview · speaking sample</small></li>
+      </ul></div>
+      <div class="card"><ul>
+        <li><a href="https://mindfulin.com/">mindfulin.com</a><small>Website design · organizations</small></li>
+        <li><a href="https://mindfuladhd.com/">mindfuladhd.com</a><small>Website design · individual care</small></li>
+        <li><a href="https://mindfulon.io/">mindfulon.io</a><small>Website design · audio &amp; multimedia</small></li>
+        <li><a href="https://mindfuledits.io/">mindfuledits.io</a><small>Website design · curation &amp; gift edits</small></li>
+      </ul></div>
+      <div class="card"><ul>
+        <li><a href="https://insighttimer.com/createspacemeditate">Insight Timer teacher profile</a><small>Guided practices</small></li>
+        <li><a href="https://www.aurahealth.io/coaches/michelle-swerin">Aura coach profile</a><small>Guided practices</small></li>
+        <li><a href="https://www.linkedin.com/in/michelleswerin">LinkedIn</a><small>Experience &amp; credentials</small></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap contactgrid">
+    <div>
+      <div class="kicker">Let's build together</div>
+      <h2>Have a learning project in mind?</h2>
+      <p>Share your learners, your goals, and the outcome you need. Together we'll shape it into a clear, affirming, functional learning experience.</p>
+      <p style="margin-top:16px;"><strong>Bring Michelle in for:</strong> facilitator guides and workshop design · e-learning storyboards and scripts · scenarios and knowledge checks · job aids and toolkits · turning subject-expert content into plain language · accessibility and neuro-inclusive review of existing training.</p>
+      <div class="cta" style="margin-top:26px;">
+        <a class="btn" href="https://mindfulin.com/organizations#opportunity-brief">Share a project brief</a>
+        <a class="btn ghostlight" href="mailto:hello@mindfulin.com">Send an email</a>
+      </div>
+    </div>
+    <div class="contactcard">
+      <h3>Michelle Swerin, MA LPCC, ADHD-CCSP, Certified Instructional Designer</h3>
+      <ul>
+        <li><span>Email</span><a href="mailto:hello@mindfulin.com">hello@mindfulin.com</a></li>
+        <li><span>Phone</span><a href="tel:+16513389707">651.338.9707</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/michelleswerin">linkedin.com/in/michelleswerin</a></li>
+        <li><span>Website</span><a href="https://mindfulin.com/">mindfulin.com</a></li>
+        <li><span>Location</span>Twin Cities, MN · remote across the U.S.</li>
+        <li><span>Resume</span><a href="Michelle-Swerin-Resume.pdf">Download (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Michelle Swerin · mindful:in design · Mindful Innovations, LLC · <a href="mailto:hello@mindfulin.com" style="color:#cfd8e6">hello@mindfulin.com</a> · 651.338.9707</div></footer>
+</body>
+</html>
