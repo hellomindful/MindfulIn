@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ME Mindset for Dancers · E-Learning Sample</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a12;--surface:#12121e;--surface2:#1a1a2e;--surface3:#22223a;
+  --ink:#f0f0f8;--muted:#8888aa;--faint:#444460;
+  --pink:#e8407a;--pink-l:#2a0a18;--pink-m:#f06090;
+  --purple:#9040e8;--purple-l:#180a2a;
+  --cyan:#20c0d0;--cyan-l:#041820;
+  --gold:#f0c040;--gold-l:#201808;
+  --green:#40e0a0;
+  --border:#ffffff0a;--border2:#ffffff16;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a0a12 0%,#1a0a28 50%,#0a1228 100%);padding:3rem 2rem 2.5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border2)}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,64,122,0.08) 0%,transparent 70%)}
+.hero-tag{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-m);margin-bottom:.8rem;font-weight:600}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5.5rem);line-height:.9;margin-bottom:.6rem;letter-spacing:.02em}
+.hero h1 .accent{color:var(--pink)}
+.hero-sub{font-size:.9rem;color:var(--muted);max-width:520px;line-height:1.65;margin-bottom:1.5rem}
+.hero-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,0.06);border:1px solid var(--border2);border-radius:20px;padding:.25rem .7rem;font-size:.68rem;color:var(--muted)}
+/* NAV */
+.module-nav{display:flex;gap:0;background:var(--surface);border-bottom:1px solid var(--border2);overflow-x:auto;position:sticky;top:0;z-index:100}
+.mnav-btn{padding:.7rem 1.2rem;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif;letter-spacing:.04em}
+.mnav-btn.active{color:var(--pink);border-bottom-color:var(--pink)}
+.mnav-btn:hover:not(.active){color:var(--ink)}
+/* CONTAINER */
+.container{max-width:780px;margin:0 auto;padding:2rem 1.5rem}
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+/* MODULE HEADER */
+.mod-header{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border2)}
+.mod-icon{font-size:1.8rem;flex-shrink:0}
+.mod-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.03em;color:var(--pink);line-height:1}
+.mod-desc{font-size:.83rem;color:var(--muted);margin-top:.3rem;line-height:1.55}
+/* CONTENT BLOCKS */
+.content-block{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1.2rem;margin-bottom:1rem}
+.block-title{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-m);margin-bottom:.7rem}
+.block-text{font-size:.85rem;color:var(--muted);line-height:1.7}
+.block-text strong{color:var(--ink)}
+/* PRACTICE CARDS */
+.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;margin-bottom:1rem}
+.practice-card{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;cursor:pointer;transition:all .2s}
+.practice-card:hover{border-color:var(--pink)40;background:var(--surface2)}
+.practice-card.done{border-color:var(--green)40;background:rgba(64,224,160,0.04)}
+.pc-icon{font-size:1.4rem;margin-bottom:.5rem}
+.pc-name{font-weight:600;font-size:.88rem;margin-bottom:.3rem;color:var(--ink)}
+.pc-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.pc-time{font-size:.65rem;color:var(--faint);margin-top:.4rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.pc-done{font-size:.65rem;color:var(--green);margin-top:.3rem;display:none}
+.practice-card.done .pc-done{display:block}
+/* BREATHING TOOL */
+.breath-tool{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1rem}
+.breath-circle{width:120px;height:120px;border-radius:50%;border:3px solid var(--pink);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;color:var(--pink);transition:all 1s ease;position:relative}
+.breath-circle::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(232,64,122,0.2)}
+.breath-btn{background:var(--pink);color:white;border:none;padding:.6rem 1.5rem;border-radius:20px;font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;margin-top:.5rem}
+.breath-btn:hover{background:var(--pink-m)}
+.breath-phase{font-size:.75rem;color:var(--muted);margin-top:.5rem;min-height:1.2em}
+/* REFLECTION */
+.reflection-q{margin-bottom:1rem}
+.rq-text{font-size:.88rem;color:var(--ink);margin-bottom:.4rem;line-height:1.5}
+.rq-input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:.6rem .8rem;font-family:'Inter',sans-serif;font-size:.83rem;color:var(--ink);resize:vertical;min-height:65px}
+.rq-input:focus{outline:none;border-color:var(--pink)40}
+/* CHECKLIST */
+.checklist-item{display:flex;align-items:center;gap:.7rem;padding:.5rem .3rem;border-bottom:1px solid var(--border);cursor:pointer}
+.checklist-item:last-child{border-bottom:none}
+.checklist-item:hover{background:var(--surface2);border-radius:5px}
+.cl-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.checklist-item.done .cl-box{background:var(--green);border-color:var(--green)}
+.checklist-item.done .cl-box::after{content:'✓';font-size:.65rem;color:#000;font-weight:700}
+.checklist-item.done .cl-text{text-decoration:line-through;color:var(--faint)}
+.cl-text{font-size:.83rem;color:var(--muted);line-height:1.4}
+/* PLAYLIST */
+.playlist-item{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem}
+.pl-num{width:22px;height:22px;border-radius:50%;background:var(--pink-l);color:var(--pink-m);font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pl-name{font-size:.83rem;font-weight:500;color:var(--ink)}
+.pl-vibe{font-size:.7rem;color:var(--muted)}
+.pl-time{font-size:.7rem;color:var(--faint);margin-left:auto;flex-shrink:0}
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--pink-l),var(--purple-l));border:1px solid rgba(232,64,122,0.2);border-radius:12px;padding:1.5rem;margin-top:2rem;text-align:center}
+.cta h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--pink);letter-spacing:.04em;margin-bottom:.4rem}
+.cta p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem}
+.cta-btn{background:var(--pink);color:white;border:none;padding:.6rem 1.4rem;border-radius:6px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer}
+/* PROGRESS */
+.module-progress{display:flex;gap:.4rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.mp-dot{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:background .2s}
+.mp-dot.complete{background:var(--green)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-tag">mindful:in · Dance Performance Series</div>
+  <h1>ME <span class="accent">MINDSET</span><br>FOR DANCERS</h1>
+  <p class="hero-sub">A 4-module performance regulation toolkit. Built for the moments before you hit the floor — and the hard ones after you come off it.</p>
+  <div class="hero-chips">
+    <div class="chip">4 modules</div>
+    <div class="chip">~20 min total</div>
+    <div class="chip">Use alone or with your team</div>
+  </div>
+</div>
+
+<div class="module-nav">
+  <button class="mnav-btn active" onclick="showModule(0)">1 · Know Your Nervous System</button>
+  <button class="mnav-btn" onclick="showModule(1)">2 · Before You Compete</button>
+  <button class="mnav-btn" onclick="showModule(2)">3 · When It Goes Wrong</button>
+  <button class="mnav-btn" onclick="showModule(3)">4 · After the Floor</button>
+</div>
+
+<div class="container">
+
+<!-- MODULE 1 -->
+<div class="panel active" id="mod-0">
+  <div class="mod-header">
+    <div class="mod-icon">🧠</div>
+    <div><div class="mod-title">Know Your Nervous System</div><div class="mod-desc">Understanding what's happening in your body before you can change it</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Why dancers dysregulate</div>
+    <div class="block-text">Your nervous system doesn't know the difference between a predator and a competition judge. <strong>Both trigger the same threat response.</strong> Heart rate up. Breathing shallow. Thinking gets foggy. Muscles tighten. That's not weakness — that's biology.<br><br>The dancers who perform consistently under pressure aren't the ones who don't feel it. They're the ones who <strong>learned to work with it instead of against it.</strong></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Your personal triggers — reflect here</div>
+    <div class="reflection-q">
+      <div class="rq-text">When do you typically start to feel anxious before a competition? (getting ready? driving there? backstage?)</div>
+      <textarea class="rq-input" placeholder="Write your answer here..."></textarea>
+    </div>
+    <div class="reflection-q">
+      <div class="rq-text">What does anxiety feel like in your body specifically? (tight stomach? racing heart? frozen thoughts?)</div>
+      <textarea class="rq-input" placeholder="Write your answer here..."></textarea>
+    </div>
+    <div class="reflection-q">
+      <div class="rq-text">What's the one thought that makes it worse when you're already anxious?</div>
+      <textarea class="rq-input" placeholder="Write your answer here..."></textarea>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The three states — which one are you in right now?</div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="pc-icon">🟢</div>
+        <div class="pc-name">Regulated</div>
+        <div class="pc-desc">Calm, focused, present. Body feels ready. Thoughts are clear. You can think and move.</div>
+        <div class="pc-time">This is the zone</div>
+      </div>
+      <div class="practice-card">
+        <div class="pc-icon">🔴</div>
+        <div class="pc-name">Hyperaroused</div>
+        <div class="pc-desc">Heart racing, thoughts spinning, can't sit still, overly emotional. Too much activation.</div>
+        <div class="pc-time">Need to slow down</div>
+      </div>
+      <div class="practice-card">
+        <div class="pc-icon">🔵</div>
+        <div class="pc-name">Hypoaroused</div>
+        <div class="pc-desc">Foggy, shut down, flat, disconnected. Going through the motions. Too little activation.</div>
+        <div class="pc-time">Need to wake up</div>
+      </div>
+    </div>
+  </div>
+  <button class="breath-btn" style="width:100%;border-radius:6px" onclick="showModule(1)">Next: Before You Compete →</button>
+</div>
+
+<!-- MODULE 2 -->
+<div class="panel" id="mod-1">
+  <div class="mod-header">
+    <div class="mod-icon">⚡</div>
+    <div><div class="mod-title">Before You Compete</div><div class="mod-desc">A regulation toolkit for the 30 minutes before you hit the floor</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The regulation breath — do this now</div>
+    <div class="breath-tool">
+      <div class="breath-circle" id="breath-circle">Ready</div>
+      <div class="breath-phase" id="breath-phase">Press start to begin a 4-cycle regulation breath</div>
+      <button class="breath-btn" id="breath-btn" onclick="startBreath()">Start breathing</button>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Your pre-competition checklist</div>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">Complete these in the 20 minutes before your category. Click to check off.</p>
+    <div id="pre-comp-checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Do the regulation breath (4 cycles, above)</div></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Shake out your hands and feet — physically release the tension</div></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Say your anchor statement (see below) — out loud if possible</div></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Run through the first 8 counts mentally, not physically</div></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Make eye contact with at least one teammate and nod</div></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="cl-box"></div><div class="cl-text">Take one deep breath together as a group before entering</div></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Your anchor statement</div>
+    <div class="block-text" style="margin-bottom:.7rem">An anchor statement is 1–2 sentences you say to yourself when anxiety spikes. It's true, it's yours, and it pulls you back to your body.</div>
+    <textarea class="rq-input" placeholder="Write yours here. Example: 'I have trained for this. My body knows what to do. I just have to let it.'" style="min-height:75px"></textarea>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Pre-competition playlist — regulation mode</div>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:.7rem">Use this in the 15 minutes before your category — not pump-up music, regulation music. Different energy.</p>
+    <div class="playlist-item"><div class="pl-num">1</div><div><div class="pl-name">Weightless — Marconi Union</div><div class="pl-vibe">Slow, steady, calming</div></div><div class="pl-time">8:10</div></div>
+    <div class="playlist-item"><div class="pl-num">2</div><div><div class="pl-name">Experience — Ludovico Einaudi</div><div class="pl-vibe">Slow build, keeps you present</div></div><div class="pl-time">5:15</div></div>
+    <div class="playlist-item"><div class="pl-num">3</div><div><div class="pl-name">Nuvole Bianche — Ludovico Einaudi</div><div class="pl-vibe">Grounding, not sleepy</div></div><div class="pl-time">5:57</div></div>
+    <div class="playlist-item"><div class="pl-num">4</div><div><div class="pl-name">River Flows In You — Yiruma</div><div class="pl-vibe">Light, focused</div></div><div class="pl-time">3:50</div></div>
+    <div style="font-size:.72rem;color:var(--faint);margin-top:.6rem;font-style:italic">Your coach or team can request a custom regulation playlist built for your specific routine.</div>
+  </div>
+  <button class="breath-btn" style="width:100%;border-radius:6px" onclick="showModule(2)">Next: When It Goes Wrong →</button>
+</div>
+
+<!-- MODULE 3 -->
+<div class="panel" id="mod-2">
+  <div class="mod-header">
+    <div class="mod-icon">🌊</div>
+    <div><div class="mod-title">When It Goes Wrong</div><div class="mod-desc">Mistakes, blanks, falls — how to recover in real time</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The 3-second reset</div>
+    <div class="block-text">When something goes wrong on the floor, your brain will try to replay it, analyze it, or panic. You don't have time for any of that. You need a reset that takes 3 seconds or less.<br><br><strong>Step 1:</strong> Exhale fully — let it go, literally.<br><strong>Step 2:</strong> Find one physical anchor — the floor under your feet, your hands, your partner's eyes.<br><strong>Step 3:</strong> One word — your word. <em>Here. Now. Go.</em> Whatever resets you.<br><br>That's it. 3 seconds. Back in the routine.</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Your 3-second reset word</div>
+    <textarea class="rq-input" placeholder="What's your reset word? Choose one that pulls you back into your body. Examples: Here. Go. Floor. Breathe. Now." style="min-height:55px"></textarea>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The shame spiral — and how to stop it</div>
+    <div class="block-text">Most performance failures don't come from the mistake. They come from <strong>what happens after the mistake</strong> — the internal commentary, the shame, the over-correction.<br><br>The antidote is not positivity. It's neutrality. You made an error. Errors happen. Your job is to return to the routine, not to process the error while still in it.<br><br>Processing happens after. On the floor — you return.</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Reflection — after a hard routine</div>
+    <div class="reflection-q">
+      <div class="rq-text">What typically happens in your head the moment something goes wrong during a routine?</div>
+      <textarea class="rq-input" placeholder="Write honestly..."></textarea>
+    </div>
+    <div class="reflection-q">
+      <div class="rq-text">What would you tell a teammate who made the same mistake? Write that exact sentence.</div>
+      <textarea class="rq-input" placeholder="Now notice: can you say that to yourself?"></textarea>
+    </div>
+  </div>
+  <button class="breath-btn" style="width:100%;border-radius:6px" onclick="showModule(3)">Next: After the Floor →</button>
+</div>
+
+<!-- MODULE 4 -->
+<div class="panel" id="mod-3">
+  <div class="mod-header">
+    <div class="mod-icon">🌙</div>
+    <div><div class="mod-title">After the Floor</div><div class="mod-desc">The recovery that determines your next performance</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Why recovery matters as much as preparation</div>
+    <div class="block-text">Most dancers are taught to prepare hard and perform hard. Almost no one is taught <strong>how to come down.</strong> When you don't recover between routines, you bring the activation from the last one into the next. Over a long competition day, this compounds into exhaustion, emotional reactivity, and inconsistent performance.<br><br>Recovery is a skill. It's trainable. These 10 minutes after you come off the floor are performance time too.</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Your post-performance debrief (use right after coming off)</div>
+    <div class="reflection-q">
+      <div class="rq-text">What went well? (List at least 2 things before anything else)</div>
+      <textarea class="rq-input" placeholder="Required: find 2 things first..."></textarea>
+    </div>
+    <div class="reflection-q">
+      <div class="rq-text">One thing to carry forward to the next routine:</div>
+      <textarea class="rq-input" placeholder="One thing only. Not a list."></textarea>
+    </div>
+    <div class="reflection-q">
+      <div class="rq-text">Body check: what does your nervous system need right now? (food, water, movement, quiet, connection)</div>
+      <textarea class="rq-input" placeholder="What do you actually need in this moment?"></textarea>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">End of competition day — full debrief</div>
+    <div class="practice-grid">
+      <div class="practice-card" onclick="this.classList.toggle('done')">
+        <div class="pc-icon">💧</div>
+        <div class="pc-name">Hydrate + eat</div>
+        <div class="pc-desc">Non-negotiable. Your nervous system can't regulate when depleted.</div>
+        <div class="pc-done">✓ Done</div>
+      </div>
+      <div class="practice-card" onclick="this.classList.toggle('done')">
+        <div class="pc-icon">🚶</div>
+        <div class="pc-name">10-min slow walk</div>
+        <div class="pc-desc">Bilateral movement (left-right) resets the nervous system after high activation.</div>
+        <div class="pc-done">✓ Done</div>
+      </div>
+      <div class="practice-card" onclick="this.classList.toggle('done')">
+        <div class="pc-icon">🎵</div>
+        <div class="pc-name">Wind-down music</div>
+        <div class="pc-desc">Not competition music. Something slow and grounding on the ride home.</div>
+        <div class="pc-done">✓ Done</div>
+      </div>
+      <div class="practice-card" onclick="this.classList.toggle('done')">
+        <div class="pc-icon">✏️</div>
+        <div class="pc-name">One-line journal</div>
+        <div class="pc-desc">Write one thing you're proud of from today. Just one line. That's it.</div>
+        <div class="pc-done">✓ Done</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>Want This for Your Whole Team?</h3>
+    <p>The ME Mindset half-day session brings this module to life with your team — live facilitation, regulation practice, and a custom performance playlist built for your studio. Available for dance studios, competition teams, and performing arts programs.</p>
+    <a class="cta-btn" href="index.html" style="text-decoration:none;display:inline-block">← Back to the portfolio</a>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:.6rem">E-learning sample by Michelle Swerin, MA LPCC, ADHD-CCSP, Certified Instructional Designer · mindful:in design</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showModule(idx){
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  document.querySelectorAll('.mnav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+}
+
+function toggleCheck(el){el.classList.toggle('done');}
+
+let breathInterval, breathPhase=0, breathCount=0;
+const phases=[
+  {text:'Breathe IN... (4 counts)',dur:4000,scale:'1.2'},
+  {text:'Hold... (4 counts)',dur:4000,scale:'1.2'},
+  {text:'Breathe OUT... (6 counts)',dur:6000,scale:'0.9'},
+  {text:'Hold... (2 counts)',dur:2000,scale:'0.9'},
+];
+
+function startBreath(){
+  const btn=document.getElementById('breath-btn');
+  if(breathInterval){clearInterval(breathInterval);breathInterval=null;btn.textContent='Start breathing';document.getElementById('breath-circle').textContent='Ready';document.getElementById('breath-phase').textContent='Press start to begin';return;}
+  breathCount=0;breathPhase=0;
+  btn.textContent='Stop';
+  runPhase();
+}
+
+function runPhase(){
+  if(breathCount>=4){document.getElementById('breath-circle').textContent='✓ Done';document.getElementById('breath-phase').textContent='4 cycles complete. You\'re ready.';document.getElementById('breath-btn').textContent='Start again';breathInterval=null;return;}
+  const p=phases[breathPhase];
+  document.getElementById('breath-circle').textContent=breathPhase===0?'IN':breathPhase===1?'HOLD':breathPhase===2?'OUT':'HOLD';
+  document.getElementById('breath-circle').style.transform=`scale(${p.scale})`;
+  document.getElementById('breath-phase').textContent=p.text+(breathPhase===0?` · Cycle ${breathCount+1} of 4`:'');
+  breathInterval=setTimeout(()=>{breathPhase=(breathPhase+1)%4;if(breathPhase===0)breathCount++;runPhase();},p.dur);
+}
+</script>
+</body></html>

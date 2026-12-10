@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.png">
+<title>When the Room Gets Loud · Rise-Style Lesson Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2933;--soft:#52606d;--line:#e4e7eb;--bg:#f5f7fa;--accent:#035469;--accent-l:#e0edf2;--ok:#0b7a4b;--ok-l:#e6f6ee;--warn:#9a3412;--warn-l:#fdeee6;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Lato,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:18px}
+  a{color:var(--accent)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid #3a55a0;outline-offset:3px}
+  .proto{background:#160a37;color:#e9e6f5;font-size:14px;padding:10px 20px;text-align:center}
+  .proto a{color:#a7daee}
+  .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+  aside{background:var(--bg);border-right:1px solid var(--line);padding:28px 22px;position:sticky;top:0;height:100vh;overflow:auto}
+  aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-bottom:6px}
+  aside .course{font-weight:900;font-size:20px;line-height:1.3;margin-bottom:18px}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+  .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .pct{font-size:14px;color:var(--soft);margin-bottom:22px}
+  aside ol{list-style:none}
+  aside li{padding:10px 12px;border-radius:8px;font-size:16px;margin-bottom:4px}
+  aside li.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  aside li.done::before{content:"✓ ";color:var(--ok);font-weight:900}
+  main{padding:0 0 80px}
+  .hero{background:linear-gradient(135deg,#e6fbee,#a7daee 60%,#9ec5f6);padding:64px 24px;text-align:center}
+  .hero small{text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:13px;color:#035469}
+  .hero h1{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.15;margin:8px auto 10px;max-width:20ch}
+  .hero p{max-width:46ch;margin:0 auto;color:#24303f}
+  .block{max-width:760px;margin:0 auto;padding:40px 24px 0}
+  .block h2{font-size:28px;font-weight:900;margin-bottom:12px;line-height:1.25}
+  .block p+p{margin-top:12px}
+  .note{background:var(--accent-l);border-left:5px solid var(--accent);padding:18px 20px;border-radius:6px;margin-top:18px}
+  .cont{display:flex;justify-content:center;padding:40px 24px 0}
+  .cont button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 34px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+  .locked{display:none}
+  .process{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ptabs{display:flex;background:var(--bg);border-bottom:1px solid var(--line)}
+  .ptabs button{flex:1;border:0;background:none;padding:14px 8px;font-weight:700;color:var(--soft);border-bottom:3px solid transparent}
+  .ptabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+  .pbody{padding:24px}
+  .pbody .num{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:34px;font-weight:900;margin-bottom:8px}
+  .pbody blockquote{font-style:italic;background:var(--bg);border-radius:8px;padding:12px 16px;margin-top:10px}
+  .scenario{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;background:var(--bg);border-radius:12px;padding:22px}
+  .avatar{width:72px;height:72px;border-radius:50%;background:#e3cff5;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#4e2e73}
+  .bubble{background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .kc{border:1px solid var(--line);border-radius:12px;padding:26px}
+  .kc legend{font-weight:900;font-size:20px;margin-bottom:14px;line-height:1.35}
+  .kc fieldset{border:0}
+  .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+  .opt input{margin-top:6px;width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--accent);background:var(--accent-l)}
+  .submit{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 26px;font-weight:700;margin-top:6px}
+  .submit:disabled{background:#9aa5b1;cursor:not-allowed}
+  .fb{margin-top:16px;border-radius:8px;padding:16px 18px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-l);border-left:5px solid var(--ok)}
+  .fb.no{background:var(--warn-l);border-left:5px solid var(--warn)}
+  .fb strong{display:block;margin-bottom:4px}
+  .retry{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 16px;margin-top:10px;font-weight:700}
+  details{border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+  summary{padding:14px 18px;font-weight:700;cursor:pointer;list-style:none}
+  summary::after{content:"+";float:right;font-weight:900;color:var(--accent)}
+  details[open] summary::after{content:"–"}
+  details div{padding:0 18px 16px}
+  .check{list-style:none}
+  .check li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .check input{margin-top:6px;width:18px;height:18px}
+  .complete{text-align:center;background:var(--ok-l);border-radius:12px;padding:30px}
+  .complete h2{color:var(--ok)}
+  .back{display:inline-block;margin-top:14px;font-weight:700}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside ol{display:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="proto">Rise 360–style lesson prototype, built in HTML from the storyboard as a design sample · <a href="index.html">Back to the portfolio</a></div>
+<div class="layout">
+  <aside aria-label="Course outline">
+    <h2>Course</h2>
+    <div class="course">Volunteer Onboarding: Sensory-Friendly Spaces</div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <div class="pct" id="pct" aria-live="polite">0% complete</div>
+    <ol id="outline">
+      <li class="on" data-s="1">1 · Why it matters</li>
+      <li data-s="2">2 · The three-step move</li>
+      <li data-s="3">3 · Try a scenario</li>
+      <li data-s="4">4 · Your job aid</li>
+      <li data-s="5">5 · Before your shift</li>
+    </ol>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <small>Lesson 1 of 1 · About 5 minutes</small>
+      <h1>When the Room Gets Loud</h1>
+      <p>Help someone keep working when the space becomes too much, without taking over.</p>
+    </div>
+
+    <section class="block" id="s1">
+      <h2>Why it matters</h2>
+      <p>Noise builds fast when people start collecting supplies. For some participants, that noise is the difference between finishing a project and leaving early.</p>
+      <p>Your job is not to fix the room. It's to offer a way to keep going, and let the person choose.</p>
+      <div class="note"><strong>By the end of this lesson</strong>, you'll be able to offer two workable options and leave the choice with the participant.</div>
+    </section>
+    <div class="cont" id="c1"><button data-next="2">Continue</button></div>
+
+    <section class="block locked" id="s2">
+      <h2>The three-step move</h2>
+      <div class="process">
+        <div class="ptabs" role="tablist" aria-label="Three steps">
+          <button role="tab" aria-selected="true" aria-controls="p1" id="t1">1 · Check in</button>
+          <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">2 · Offer two</button>
+          <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">3 · Follow their lead</button>
+        </div>
+        <div class="pbody" role="tabpanel" id="p1" aria-labelledby="t1"><span class="num">1</span><p><strong>Check in quietly.</strong> Lower your voice and step to their side, not in front of them.</p><blockquote>"Would it help to change anything about where or how you're working?"</blockquote></div>
+        <div class="pbody" role="tabpanel" id="p2" aria-labelledby="t2" hidden><span class="num">2</span><p><strong>Offer two real options.</strong> Two is enough to give a choice without adding more to think about.</p><blockquote>"We can set you up at a quieter table, or I can bring the written steps here. Would either help?"</blockquote></div>
+        <div class="pbody" role="tabpanel" id="p3" aria-labelledby="t3" hidden><span class="num">3</span><p><strong>Follow their lead.</strong> Give them time to answer. If what they need is something you can't do, ask the shift lead.</p><blockquote>Wait. Count to five in your head before you say anything else.</blockquote></div>
+      </div>
+    </section>
+    <div class="cont locked" id="c2"><button data-next="3">Continue</button></div>
+
+    <section class="block locked" id="s3">
+      <h2>Try a scenario</h2>
+      <div class="scenario">
+        <div class="avatar" aria-hidden="true">P</div>
+        <div class="bubble"><p>The room gets louder as people start collecting supplies. A participant tells you:</p><p><strong>"I want to finish. It's just too loud here."</strong></p></div>
+      </div>
+      <form class="kc" id="kc" style="margin-top:22px">
+        <fieldset>
+          <legend>Which response best supports the participant's choice?</legend>
+          <label class="opt"><input type="radio" name="a" value="a"><span>"Come with me. I'll move your supplies to a quieter table."</span></label>
+          <label class="opt"><input type="radio" name="a" value="b"><span>"Would you like a quieter table, or would the written steps here help?"</span></label>
+          <label class="opt"><input type="radio" name="a" value="c"><span>"We need everyone to stay here until I finish the directions."</span></label>
+        </fieldset>
+        <button class="submit" type="submit" disabled>Submit</button>
+        <div class="fb" id="fb" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </section>
+    <div class="cont locked" id="c3"><button data-next="4">Continue</button></div>
+
+    <section class="block locked" id="s4">
+      <h2>Your job aid</h2>
+      <p>Keep this handy on your phone or the printed card at the volunteer station.</p>
+      <div style="margin-top:16px">
+        <details open><summary>What to say</summary><div><p>"Would it help to change anything about where or how you're working?" Then offer two options.</p></div></details>
+        <details><summary>Options that usually work</summary><div><p>Quieter table · written steps brought to them · a short break in the hallway · headphones from the supply bin.</p></div></details>
+        <details><summary>When to get the shift lead</summary><div><p>When the person needs something you can't do, or when you aren't sure. Asking is part of the job.</p></div></details>
+      </div>
+    </section>
+    <div class="cont locked" id="c4"><button data-next="5">Continue</button></div>
+
+    <section class="block locked" id="s5">
+      <h2>Before your next shift</h2>
+      <p>Find your two options in the room. Check each one off when you know where it is.</p>
+      <ul class="check" style="margin-top:12px">
+        <li><label><input type="checkbox" class="ck"> I know where someone could work more quietly.</label></li>
+        <li><label><input type="checkbox" class="ck"> I know where the written instructions are.</label></li>
+        <li><label><input type="checkbox" class="ck"> I know who the shift lead is today.</label></li>
+      </ul>
+      <div class="complete locked" id="done" style="margin-top:24px" role="status">
+        <h2>Lesson complete</h2>
+        <p>You're ready to offer two options and let people choose.</p>
+        <a class="back" href="index.html">← Back to the portfolio</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const total=5; let reached=1;
+function progress(n){reached=Math.max(reached,n);const p=Math.round((reached-1)/total*100);
+  document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'% complete';
+  document.querySelectorAll('#outline li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===reached);li.classList.toggle('done',s<reached)});}
+function finish(){document.getElementById('bar').style.width='100%';document.getElementById('pct').textContent='100% complete';
+  document.querySelectorAll('#outline li').forEach(li=>{li.classList.remove('on');li.classList.add('done')});}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  const n=+b.dataset.next; b.parentElement.style.display='none';
+  const s=document.getElementById('s'+n); s.classList.remove('locked');
+  if(n!==3){const c=document.getElementById('c'+n); if(c) c.classList.remove('locked');}
+  progress(n); const h=s.querySelector('h2'); h.setAttribute('tabindex','-1'); h.focus(); s.scrollIntoView({block:'start'});
+}));
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus();}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length]);});});
+// knowledge check
+const kc=document.getElementById('kc'),fb=document.getElementById('fb'),sub=kc.querySelector('.submit');
+const F={a:['Not quite.','A quieter table may help, but ask before moving the person or their materials.'],
+ b:['That\'s it.','This offers two ways to keep working and lets the participant decide.'],
+ c:['Not quite.','The participant wants to keep going. Offer another way to get the directions instead of asking them to stay.']};
+kc.addEventListener('change',()=>{sub.disabled=false});
+kc.addEventListener('submit',e=>{e.preventDefault();const v=kc.a.value;if(!v)return;const ok=v==='b';
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML='<strong>'+F[v][0]+'</strong>'+F[v][1]+(ok?'':'<br><button type="button" class="retry">Try again</button>');
+  fb.focus(); kc.querySelectorAll('input').forEach(i=>i.disabled=true); sub.disabled=true;
+  if(ok) document.getElementById('c3').classList.remove('locked');
+  const r=fb.querySelector('.retry'); if(r) r.addEventListener('click',()=>{kc.querySelectorAll('input').forEach(i=>{i.disabled=false;i.checked=false});fb.className='fb';kc.querySelector('input').focus();});
+});
+// checklist
+const cks=[...document.querySelectorAll('.ck')];
+cks.forEach(c=>c.addEventListener('change',()=>{if(cks.every(x=>x.checked)){document.getElementById('done').classList.remove('locked');finish();}}));
+</script>
+</body>
+</html>
